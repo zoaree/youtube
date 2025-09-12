@@ -454,7 +454,8 @@ export const Home = () => {
           <span className={styles.mainLogo}>Morukatu</span>
           <span className={styles.subtitle}>💜 Sevgilinle Film Keyfi 🧡</span>
           <p className={styles.description}>
-            Uzaktan da olsa, sanki yan yanayken gibi film keyfini çıkarın
+            Uzaktan da olsa, sanki yan yanayken gibi leyla ile mecnun izlemeye
+            ne dersin
           </p>
         </div>
 
@@ -464,7 +465,7 @@ export const Home = () => {
             <Input
               icon="user"
               iconPosition="left"
-              placeholder="abdulkadir veya rümeysa"
+              placeholder="kullanıcı adı"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               size="large"
@@ -495,16 +496,9 @@ export const Home = () => {
             loading={isLoading}
             className={styles.loginButton}
           >
-            💜 Birlikte İzlemeye Başla 🧡
+            💜 Birlikte İzlemeye Ne Dersin 🧡
           </Button>
         </Form>
-
-        <div className={styles.loginTip}>
-          <span className={styles.tipIcon}>💡</span>
-          <span>
-            abdulkadir için şifre "abdulkadir", rümeysa için şifre "rümeysa"
-          </span>
-        </div>
       </div>
     </div>
   );
