@@ -1809,6 +1809,10 @@ export default class App extends React.Component<AppProps, AppState> {
   };
 
   roomSetMedia = (_e: any, data: DropdownProps) => {
+    if (!this.socket) {
+      console.error('Socket not connected');
+      return;
+    }
     this.socket.emit('CMD:host', data.value);
   };
 

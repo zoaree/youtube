@@ -259,7 +259,9 @@ export const serverPath =
   `${window.location.protocol}//${
     config.NODE_ENV === 'development'
       ? `${window.location.hostname}:4421`
-      : window.location.host
+      : window.location.hostname === 'morukatu.abdulkadirunsal.com.tr'
+        ? 'back.abdulkadirunsal.com.tr'
+        : window.location.host
   }`;
 
 console.log('[DEBUG] serverPath:', serverPath);
