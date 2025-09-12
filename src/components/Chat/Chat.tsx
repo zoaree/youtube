@@ -156,7 +156,7 @@ export class Chat extends React.Component<ChatProps> {
     if (cmd === 'host') {
       return (
         <React.Fragment>
-          {`changed the video to `}
+          {`videoyu şuna değiştirdi: `}
           <span style={{ textTransform: 'initial' }}>
             {this.props.getMediaDisplayName(msg)}
           </span>
@@ -165,42 +165,42 @@ export class Chat extends React.Component<ChatProps> {
     } else if (cmd === 'playlistAdd') {
       return (
         <React.Fragment>
-          {`added to the playlist: `}
+          {`oynatma listesine ekledi: `}
           <span style={{ textTransform: 'initial' }}>
             {this.props.getMediaDisplayName(msg)}
           </span>
         </React.Fragment>
       );
     } else if (cmd === 'seek') {
-      return `jumped to ${
+      return `şuraya atladı: ${
         this.props.isLiveStream
           ? formatTimestamp(msg, true)
           : formatTimestamp(msg)
       }`;
     } else if (cmd === 'play') {
-      return `started the video at ${formatTimestamp(msg)}`;
+      return `videoyu ${formatTimestamp(msg)} zamanında başlattı`;
     } else if (cmd === 'pause') {
-      return `paused the video at ${formatTimestamp(msg)}`;
+      return `videoyu ${formatTimestamp(msg)} zamanında duraklattı`;
     } else if (cmd === 'playbackRate') {
-      return `set the playback rate to ${msg === '0' ? 'auto' : `${msg}x`}`;
+      return `oynatma hızını ${msg === '0' ? 'otomatik' : `${msg}x`} olarak ayarladı`;
     } else if (cmd === 'lock') {
-      return `locked the room`;
+      return `odayı kilitledi`;
     } else if (cmd === 'unlock') {
-      return 'unlocked the room';
+      return 'odayı kilidi açtı';
     } else if (cmd === 'vBrowserTimeout') {
       return (
         <React.Fragment>
-          The VBrowser shut down automatically.
+          VBrowser otomatik olarak kapandı.
           <br />
-          Subscribe for longer sessions.
+          Daha uzun oturumlar için abone olun.
         </React.Fragment>
       );
     } else if (cmd === 'vBrowserAlmostTimeout') {
       return (
         <React.Fragment>
-          The VBrowser will shut down soon.
+          VBrowser yakında kapanacak.
           <br />
-          Subscribe for longer sessions.
+          Daha uzun oturumlar için abone olun.
         </React.Fragment>
       );
     }
@@ -332,8 +332,8 @@ export class Chat extends React.Component<ChatProps> {
             disabled={this.props.isChatDisabled}
             placeholder={
               this.props.isChatDisabled
-                ? 'The chat was disabled by the room owner.'
-                : 'Enter a message...'
+                ? 'Sohbet, oda sahibi tarafından devre dışı bırakıldı.'
+                : 'Mesaj yazın...'
             }
           >
             <input />
@@ -402,7 +402,10 @@ const ChatMessage = ({
         <Comment.Avatar
           src={
             pictureMap[id] ||
-            getDefaultPicture(nameMap[id], getColorForStringHex(id))
+            getDefaultPicture(
+              nameMap[id],
+              getColorForStringHex(nameMap[id] || id),
+            )
           }
         />
       ) : null}

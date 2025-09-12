@@ -1,7 +1,9 @@
-import { Client, QueryResult } from 'pg';
+import pkg from 'pg';
+const { Client } = pkg;
+import type { QueryResult, Client as PgClient } from 'pg';
 import config from '../config.ts';
 
-export let postgres: Client | undefined = undefined;
+export let postgres: PgClient | undefined = undefined;
 if (config.DATABASE_URL) {
   postgres = new Client({
     connectionString: config.DATABASE_URL,
@@ -28,7 +30,7 @@ export function newPostgres() {
 }
 
 export async function updateObject(
-  postgres: Client,
+  postgres: PgClient,
   table: string,
   object: AnyDict,
   condition: AnyDict,
@@ -50,7 +52,7 @@ export async function updateObject(
 }
 
 export async function insertObject(
-  postgres: Client,
+  postgres: PgClient,
   table: string,
   object: AnyDict,
 ): Promise<QueryResult<any>> {
@@ -65,7 +67,7 @@ export async function insertObject(
 }
 
 export async function upsertObject(
-  postgres: Client,
+  postgres: PgClient,
   table: string,
   object: AnyDict,
   conflict: BooleanDict,

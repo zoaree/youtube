@@ -185,8 +185,8 @@ export class ComboBox extends React.Component<ComboBoxProps> {
               />
             }
             loading={this.state.loading}
-            label={'Watching'}
-            placeholder="Enter video file URL, magnet link, YouTube link, or YouTube search term"
+            label={'İzleniyor'}
+            placeholder="Video dosya URL'si, magnet link, YouTube link, veya YouTube arama terimi girin"
             value={
               this.state.inputMedia !== undefined
                 ? this.state.inputMedia

@@ -2,13 +2,12 @@ import './index.css';
 
 import React, { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Route } from 'react-router-dom';
+import { BrowserRouter, Route, Redirect } from 'react-router-dom';
 
 import App from './components/App';
 import { Home } from './components/Home';
 import { Privacy, Terms, FAQ, DiscordBot } from './components/Pages/Pages';
 import { TopBar } from './components/TopBar/TopBar';
-import { Footer } from './components/Footer/Footer';
 import firebase from 'firebase/compat/app';
 import 'firebase/auth';
 import { serverPath } from './utils';
@@ -19,6 +18,17 @@ import config from './config';
 import { DEFAULT_STATE, MetadataContext } from './MetadataContext';
 
 const Debug = lazy(() => import('./components/Debug/Debug'));
+
+// Authentication Guard Component
+const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const savedUser = localStorage.getItem('morukatu-user');
+  if (!savedUser) {
+    return <Redirect to="/" />;
+  }
+  return <>{children}</>;
+};
 
 const firebaseConfig = config.VITE_FIREBASE_CONFIG;
 if (firebaseConfig) {
@@ -69,9 +79,7 @@ class WatchParty extends React.Component {
             render={(props) => {
               return (
                 <React.Fragment>
-                  <TopBar hideNewRoom />
                   <Home />
-                  <Footer />
                 </React.Fragment>
               );
             }}
@@ -80,42 +88,50 @@ class WatchParty extends React.Component {
             path="/create"
             exact
             render={() => {
-              return <Create />;
+              return (
+                <ProtectedRoute>
+                  <Create />
+                </ProtectedRoute>
+              );
             }}
           />
           <Route
             path="/watch/:roomId"
             exact
             render={(props) => {
-              return <App urlRoomId={props.match.params.roomId} />;
+              return (
+                <ProtectedRoute>
+                  <App urlRoomId={props.match.params.roomId} />
+                </ProtectedRoute>
+              );
             }}
           />
           <Route
             path="/r/:vanity"
             exact
             render={(props) => {
-              return <App vanity={props.match.params.vanity} />;
+              return (
+                <ProtectedRoute>
+                  <App vanity={props.match.params.vanity} />
+                </ProtectedRoute>
+              );
             }}
           />
           <Route path="/terms">
             <TopBar />
             <Terms />
-            <Footer />
           </Route>
           <Route path="/privacy">
             <TopBar />
             <Privacy />
-            <Footer />
           </Route>
           <Route path="/faq">
             <TopBar />
             <FAQ />
-            <Footer />
           </Route>
           <Route path="/discordBot">
             <TopBar />
             <DiscordBot />
-            <Footer />
           </Route>
           <Route path="/discord/auth" exact>
             <Discord />
@@ -125,7 +141,6 @@ class WatchParty extends React.Component {
             <Suspense fallback={null}>
               <Debug />
             </Suspense>
-            <Footer />
           </Route>
         </BrowserRouter>
       </MetadataContext.Provider>

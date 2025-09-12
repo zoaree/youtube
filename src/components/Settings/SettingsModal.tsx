@@ -146,7 +146,7 @@ export const SettingsModal = ({
       )}
       <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
         <Modal.Content>
-          <div className="sectionHeader">Room Settings</div>
+          <div className="sectionHeader">Oda Ayarları</div>
           <SettingRow
             toggle
             icon={roomLock ? 'lock' : 'lock open'}
@@ -176,10 +176,10 @@ export const SettingsModal = ({
             onChange={(_e, data) => setRoomOwner({ undo: !data.checked })}
             label={!user ? 'requires login' : ''}
           />
-          {owner && <div className="sectionHeader">Admin Settings</div>}
+          {owner && <div className="sectionHeader">Yönetici Ayarları</div>}
           {owner && owner !== user?.uid && (
             <Message color="yellow" size="tiny">
-              Only the room owner can change admin settings.
+              Sadece oda sahibi yönetici ayarlarını değiştirebilir.
             </Message>
           )}
           {owner && owner === user?.uid && (

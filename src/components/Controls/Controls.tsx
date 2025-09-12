@@ -291,7 +291,7 @@ export class Controls extends React.Component<ControlsProps> {
           }}
           className={`${styles.control} ${styles.action}`}
           name={'repeat'}
-          title="Loop"
+          title="Döngü"
           loading={this.props.loop}
           disabled={this.props.disabled}
         />
@@ -327,7 +327,7 @@ export class Controls extends React.Component<ControlsProps> {
             }}
             className={`${styles.control} ${styles.action}`}
             name={subtitled ? 'closed captioning' : 'closed captioning outline'}
-            title="Captions"
+            title="Altyazılar"
           />
         )}
         <Icon
@@ -336,14 +336,14 @@ export class Controls extends React.Component<ControlsProps> {
           className={`${styles.control} ${styles.action}`}
           style={{ transform: 'rotate(90deg)' }}
           name="window maximize outline"
-          title="Theater Mode"
+          title="Tiyatro Modu"
         />
         <Icon
           size="large"
           onClick={() => localFullScreen(true)}
           className={`${styles.control} ${styles.action}`}
           name="expand"
-          title="Fullscreen"
+          title="Tam Ekran"
         />
         <Icon
           size="large"
@@ -352,7 +352,7 @@ export class Controls extends React.Component<ControlsProps> {
           }}
           className={`${styles.control} ${styles.action}`}
           name={muted ? 'volume off' : 'volume up'}
-          title="Mute"
+          title="Sessize Al"
         />
         <div style={{ width: '100px', marginRight: '10px' }}>
           <Slider

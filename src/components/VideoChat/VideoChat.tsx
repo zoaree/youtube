@@ -256,7 +256,7 @@ export class VideoChat extends React.Component<VideoChatProps> {
             onClick={this.setupWebRTC}
           >
             <Icon name="video" />
-            {`Join Video`}
+            {`Video'ya Katıl`}
           </Button>
         )}
         {ourStream && (

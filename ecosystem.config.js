@@ -1,0 +1,35 @@
+module.exports = {
+  apps: [
+    {
+      name: 'morukatu-server',
+      script: './server/server.ts',
+      interpreter: 'node',
+      interpreter_args: '--loader tsx',
+      instances: 1,
+      exec_mode: 'fork',
+      watch: false,
+      ignore_watch: ['node_modules', 'logs', '.git', 'build'],
+      env: {
+        NODE_ENV: 'development',
+        PORT: 4423,
+        HOST: '0.0.0.0',
+      },
+      env_production: {
+        NODE_ENV: 'production',
+        PORT: 4423,
+        HOST: '0.0.0.0',
+      },
+      log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
+      log_file: './logs/combined.log',
+      out_file: './logs/out.log',
+      error_file: './logs/error.log',
+      time: true,
+      max_memory_restart: '1G',
+      restart_delay: 3000,
+      max_restarts: 10,
+      min_uptime: '5s',
+      kill_timeout: 3000,
+      listen_timeout: 3000,
+    },
+  ],
+};

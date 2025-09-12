@@ -73,6 +73,17 @@ export const colorMappings: StringDict = {
 
 let colorCache = {} as NumberDict;
 export function getColorForString(id: string) {
+  // Özel kullanıcılar için sabit renkler
+  if (
+    id &&
+    (id.includes('Abdulkadir') || id.toLowerCase().includes('abdulkadir'))
+  ) {
+    return 'orange'; // Abdulkadir için turuncu
+  }
+  if (id && (id.includes('Rümeysa') || id.toLowerCase().includes('rümeysa'))) {
+    return 'purple'; // Rümeysa için mor
+  }
+
   let colors = [
     'red',
     'orange',
@@ -250,6 +261,10 @@ export const serverPath =
       ? `${window.location.hostname}:8080`
       : window.location.host
   }`;
+
+console.log('[DEBUG] serverPath:', serverPath);
+console.log('[DEBUG] VITE_SERVER_HOST:', config.VITE_SERVER_HOST);
+console.log('[DEBUG] NODE_ENV:', config.NODE_ENV);
 
 export async function getMediaPathResults(
   mediaPath: string,

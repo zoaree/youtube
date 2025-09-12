@@ -78,3 +78,26 @@
   height: calc(100vh);
   transition: width ease-out 0.5s;
 }
+
+/* Romantic video page styling - Morukatu theme */
+.mobileStack {
+  background: rgba(26, 26, 46, 0.3);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.leftColumn {
+  background: rgba(22, 33, 62, 0.2);
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rightColumn {
+  background: rgba(15, 52, 96, 0.2);
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}

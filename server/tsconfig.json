@@ -4,9 +4,18 @@
     "allowJs": true,
     "strict": true,
     "esModuleInterop": true,
-    "module": "nodenext",
+    "module": "esnext",
+    "moduleResolution": "node",
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
   },
   "include": [".", "../global.d.ts"],
+  "ts-node": {
+    "esm": true,
+    "compilerOptions": {
+      "module": "esnext",
+      "moduleResolution": "node",
+    },
+  },
 }

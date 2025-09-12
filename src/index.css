@@ -2,7 +2,15 @@ html body {
   margin: 0;
   /* fix for scrollbar popping in and out at certain widths, but adds a permanent scrollbar */
   overflow-y: scroll;
-  background-color: #222222;
+  background: linear-gradient(
+    135deg,
+    #1a1a2e 0%,
+    #16213e 25%,
+    #0f3460 50%,
+    #533483 75%,
+    #7b2cbf 100%
+  );
+  min-height: 100vh;
 }
 
 ::-webkit-scrollbar-corner {

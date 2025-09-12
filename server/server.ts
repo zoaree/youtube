@@ -70,18 +70,24 @@ io.engine.use(async (req: any, res: Response, next: () => void) => {
   const key = '/' + roomId;
   // Check to make sure this shard should load this room
   const isCorrectShard = !config.SHARD || shard === Number(config.SHARD);
-  if (isCorrectShard && postgres && !rooms.has(key)) {
-    // Get the room data from postgres
-    const { rows } = await postgres.query<PersistentRoom>(
-      `SELECT * from room where "roomId" = $1`,
-      [key],
-    );
-    const persistedRoom = rows[0];
-    const data = persistedRoom?.data
-      ? JSON.stringify(persistedRoom.data)
-      : undefined;
-    const room = new Room(io, key, data);
-    rooms.set(key, room);
+  if (isCorrectShard && !rooms.has(key)) {
+    if (postgres) {
+      // Get the room data from postgres
+      const { rows } = await postgres.query<PersistentRoom>(
+        `SELECT * from room where "roomId" = $1`,
+        [key],
+      );
+      const persistedRoom = rows[0];
+      const data = persistedRoom?.data
+        ? JSON.stringify(persistedRoom.data)
+        : undefined;
+      const room = new Room(io, key, data);
+      rooms.set(key, room);
+    } else {
+      // Create room without postgres
+      const room = new Room(io, key);
+      rooms.set(key, room);
+    }
     console.log(
       'loading room %s into memory on shard %s',
       roomId,
@@ -95,7 +101,9 @@ const rooms = new Map<string, Room>();
 init();
 
 async function init() {
-  server?.listen(config.PORT, config.HOST);
+  server?.listen(config.PORT, config.HOST, () => {
+    console.log(`Server started on ${config.HOST}:${config.PORT}`);
+  });
   // Following functions iterate over in-memory rooms
   setInterval(minuteMetrics, 60 * 1000);
   setInterval(release, releaseInterval);
@@ -131,6 +139,15 @@ app.get('/subtitle/:hash', async (req, res) => {
 });
 
 app.use(compression());
+
+// Test endpoint
+app.get('/', (req, res) => {
+  res.json({ status: 'WatchParty Backend Running', port: config.PORT });
+});
+
+app.get('/health', (req, res) => {
+  res.json({ status: 'OK', timestamp: new Date().toISOString() });
+});
 
 app.post('/subtitle', async (req, res) => {
   const data = req.body;

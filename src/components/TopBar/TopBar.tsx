@@ -58,7 +58,7 @@ export class NewRoomButton extends React.Component<{
   render() {
     return (
       <Popup
-        content="Create a new room with a random URL that you can share with friends"
+        content="Arkadaşlarınızla paylaşabileceğiniz rastgele URL ile yeni bir oda oluşturun"
         trigger={
           <Button
             color="blue"
@@ -70,7 +70,7 @@ export class NewRoomButton extends React.Component<{
             fluid
           >
             <Icon name="certificate" />
-            New Room
+            Yeni Oda
           </Button>
         }
       />
@@ -178,7 +178,9 @@ export class SignInButton extends React.Component<SignInButtonProps> {
             >
               <Dropdown.Menu>
                 {enabledOptions.map((opt) => {
-                  return components[opt];
+                  return (
+                    <React.Fragment key={opt}>{components[opt]}</React.Fragment>
+                  );
                 })}
               </Dropdown.Menu>
             </Dropdown>
@@ -303,37 +305,14 @@ export class TopBar extends React.Component<{
           <a href="/" style={{ display: 'flex' }}>
             <div
               style={{
-                height: '48px',
-                width: '48px',
-                marginRight: '10px',
-                borderRadius: '50%',
-                position: 'relative',
-                backgroundColor: '#' + colorMappings.blue,
+                marginRight: '15px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                fontSize: '28px',
               }}
             >
-              <Icon
-                inverted
-                name="film"
-                size="large"
-                style={{
-                  position: 'absolute',
-                  top: 8,
-                  width: '100%',
-                  margin: '0 auto',
-                }}
-              />
-              <Icon
-                inverted
-                name="group"
-                size="large"
-                color="green"
-                style={{
-                  position: 'absolute',
-                  bottom: 8,
-                  width: '100%',
-                  margin: '0 auto',
-                }}
-              />
+              💜🧡
             </div>
           </a>
           {this.props.roomTitle || this.props.roomDescription ? (
@@ -373,24 +352,19 @@ export class TopBar extends React.Component<{
                     style={{
                       textTransform: 'uppercase',
                       fontWeight: 700,
-                      color: '#2185d0',
+                      background:
+                        'linear-gradient(90deg, #8A2BE2 0%, #9B59B6 20%, #C44569 40%, #E55039 60%, #FF6B47 80%, #FF8C00 100%)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
                       fontSize: '30px',
                       lineHeight: '30px',
+                      fontFamily: 'Inter, sans-serif',
+                      letterSpacing: '2px',
+                      filter: 'drop-shadow(0 0 8px rgba(138, 43, 226, 0.3))',
                     }}
                   >
-                    Watch
-                  </div>
-                  <div
-                    style={{
-                      textTransform: 'uppercase',
-                      fontWeight: 700,
-                      color: '#21ba45',
-                      fontSize: '30px',
-                      lineHeight: '30px',
-                      marginLeft: 'auto',
-                    }}
-                  >
-                    Party
+                    Morukatu
                   </div>
                 </div>
               </a>
@@ -406,39 +380,7 @@ export class TopBar extends React.Component<{
               gap: '4px',
             }}
           >
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <a
-                href="https://discord.gg/3rYj5HV"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footerIcon"
-                title="Discord"
-              >
-                <Icon name="discord" size="big" link />
-              </a>
-              <a
-                href="https://github.com/howardchung/watchparty"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footerIcon"
-                title="GitHub"
-              >
-                <Icon name="github" size="big" link />
-              </a>
-            </div>
-            {this.props.showInviteButton && <InviteButton />}
-            {!this.props.hideNewRoom && <NewRoomButton openNewTab />}
-            {!this.props.hideMyRooms && this.context.user && (
-              <ListRoomsButton />
-            )}
-            {subscribeButton}
-            {!this.props.hideSignin && <SignInButton />}
+            {/* Sadece logo ve isim - diğer butonlar kaldırıldı */}
           </div>
         </div>
       </React.Fragment>

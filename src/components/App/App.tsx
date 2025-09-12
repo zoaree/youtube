@@ -265,6 +265,22 @@ export default class App extends React.Component<AppProps, AppState> {
     document.onfullscreenchange = this.onFullScreenChange;
     document.onkeydown = this.onKeydown;
 
+    // Check for logged in user from Home page
+    const storedUser = localStorage.getItem('morukatu-user');
+    if (storedUser) {
+      try {
+        const userData = JSON.parse(storedUser);
+        // Set the proper display name
+        if (userData.name === 'Abdulkadir') {
+          this.updateName('Abdulkadir 🧡');
+        } else if (userData.name === 'Rümeysa') {
+          this.updateName('Rümeysa 💜');
+        }
+      } catch (e) {
+        console.log('Error parsing stored user data');
+      }
+    }
+
     // Send heartbeat to the server
     this.heartbeat = window.setInterval(
       () => {
@@ -332,6 +348,13 @@ export default class App extends React.Component<AppProps, AppState> {
     }
     const response = await fetch(serverPath + '/resolveShard' + roomId);
     const shard = Number(await response.text()) || '';
+    console.log('[DEBUG] Connecting to:', serverPath + roomId);
+    console.log('[DEBUG] Socket.IO config:', {
+      serverPath,
+      roomId,
+      shard,
+      clientId: getOrCreateClientId(),
+    });
     const socket = io(serverPath + roomId, {
       transports: ['websocket'],
       query: {
@@ -765,7 +788,16 @@ export default class App extends React.Component<AppProps, AppState> {
       });
     });
     socket.on('REC:nameMap', (data: StringDict) => {
-      this.setState({ nameMap: data });
+      // Özel kullanıcı isimlerini ayarla
+      const customNameMap = { ...data };
+      Object.keys(customNameMap).forEach((key) => {
+        if (customNameMap[key] === 'abdulkadir' || key === 'abdulkadir') {
+          customNameMap[key] = 'Abdulkadir 🧡';
+        } else if (customNameMap[key] === 'rümeysa' || key === 'rümeysa') {
+          customNameMap[key] = 'Rümeysa 💜';
+        }
+      });
+      this.setState({ nameMap: customNameMap });
     });
     socket.on('REC:pictureMap', (data: StringDict) => {
       this.setState({ pictureMap: data });
@@ -1793,9 +1825,17 @@ export default class App extends React.Component<AppProps, AppState> {
   };
 
   updateName = (name: string) => {
-    this.setState({ myName: name });
-    this.socket.emit('CMD:name', name);
-    window.localStorage.setItem('watchparty-username', name);
+    // Özel kullanıcı isimlerini özelleştir
+    let displayName = name;
+    if (name.toLowerCase() === 'abdulkadir') {
+      displayName = 'Abdulkadir 🧡';
+    } else if (name.toLowerCase() === 'rümeysa') {
+      displayName = 'Rümeysa 💜';
+    }
+
+    this.setState({ myName: displayName });
+    this.socket.emit('CMD:name', displayName);
+    window.localStorage.setItem('watchparty-username', displayName);
   };
 
   updatePicture = (url: string) => {
@@ -2091,13 +2131,13 @@ export default class App extends React.Component<AppProps, AppState> {
                         labeled
                         className="icon"
                         button
-                        text={`Playlist (${playlist.length})`}
+                        text={`Oynatma Listesi (${playlist.length})`}
                         scrolling
                       >
                         <Dropdown.Menu direction="left">
                           {playlist.length === 0 && (
                             <Dropdown.Item disabled>
-                              There are no items in the playlist.
+                              Oynatma listesinde öğe bulunmamaktadır.
                             </Dropdown.Item>
                           )}
                           {playlist.map(
@@ -2153,7 +2193,8 @@ export default class App extends React.Component<AppProps, AppState> {
                           Stop Share
                         </Button>
                       )}
-                      {!this.localStreamToPublish &&
+                      {false &&
+                        !this.localStreamToPublish &&
                         !sharer &&
                         !this.playingVBrowser() && (
                           <Popup
@@ -2178,7 +2219,8 @@ export default class App extends React.Component<AppProps, AppState> {
                             }
                           />
                         )}
-                      {!this.localStreamToPublish &&
+                      {false &&
+                        !this.localStreamToPublish &&
                         !sharer &&
                         !this.playingVBrowser() && (
                           <Popup
@@ -2338,7 +2380,8 @@ export default class App extends React.Component<AppProps, AppState> {
                           </Button>
                         </>
                       )}
-                      {!this.localStreamToPublish &&
+                      {false &&
+                        !this.localStreamToPublish &&
                         !sharer &&
                         !this.playingVBrowser() && (
                           <Popup
@@ -2411,8 +2454,8 @@ export default class App extends React.Component<AppProps, AppState> {
                             <Message
                               color="yellow"
                               icon="hand point up"
-                              header="You're not watching anything!"
-                              content="Pick something to watch above."
+                              header="Hiçbir şey izlemiyorsunuz!"
+                              content="Yukarıdan izlemek için bir şey seçin."
                             />
                           )}
                           {!this.state.loading &&
@@ -2551,87 +2594,92 @@ export default class App extends React.Component<AppProps, AppState> {
                   {this.state.showChatColumn ? '»' : '«'}
                 </div>
               )}
-              <div style={{ display: 'flex', width: '100%', gap: '4px' }}>
-                <div style={{ flexGrow: 1 }}>
-                  <Form autoComplete="off">
-                    <Input
-                      style={{
-                        visibility: this.state.showChatColumn
-                          ? undefined
-                          : 'hidden',
-                      }}
-                      inverted
-                      fluid
-                      label={'My name is:'}
-                      value={this.state.myName}
-                      onChange={(_e, data) => {
-                        this.updateName(data.value);
-                      }}
-                      icon={
-                        <Icon
-                          onClick={async () => {
-                            const randName = await generateName();
-                            this.updateName(randName);
-                          }}
-                          name="random"
-                          inverted
-                          circular
-                          link
-                          title="Generate a random name"
-                        />
-                      }
-                    />
-                  </Form>
+              {false && (
+                <div style={{ display: 'flex', width: '100%', gap: '4px' }}>
+                  <div style={{ flexGrow: 1 }}>
+                    <Form autoComplete="off">
+                      <Input
+                        style={{
+                          visibility: this.state.showChatColumn
+                            ? undefined
+                            : 'hidden',
+                        }}
+                        inverted
+                        fluid
+                        label={false && 'My name is:'}
+                        value={this.state.myName}
+                        onChange={(_e, data) => {
+                          this.updateName(data.value);
+                        }}
+                        icon={
+                          <Icon
+                            onClick={async () => {
+                              const randName = await generateName();
+                              this.updateName(randName);
+                            }}
+                            name="random"
+                            inverted
+                            circular
+                            link
+                            title="Generate a random name"
+                          />
+                        }
+                      />
+                    </Form>
+                  </div>
+                  <Button
+                    icon="setting"
+                    onClick={() => {
+                      this.setSettingsModalOpen(true);
+                    }}
+                  />
+                  <SettingsModal
+                    modalOpen={this.state.settingsModalOpen}
+                    setModalOpen={this.setSettingsModalOpen}
+                    roomLock={this.state.roomLock}
+                    setRoomLock={this.setRoomLock}
+                    socket={this.socket}
+                    roomId={this.state.roomId}
+                    isChatDisabled={this.state.isChatDisabled}
+                    setIsChatDisabled={this.setIsChatDisabled}
+                    owner={this.state.owner}
+                    setOwner={this.setOwner}
+                    vanity={this.state.vanity}
+                    setVanity={this.setVanity}
+                    inviteLink={this.state.inviteLink}
+                    password={this.state.password}
+                    setPassword={this.setPassword}
+                    clearChat={this.clearChat}
+                    roomTitle={this.state.roomTitle}
+                    setRoomTitle={this.setRoomTitle}
+                    roomDescription={this.state.roomDescription}
+                    setRoomDescription={this.setRoomDescription}
+                    roomTitleColor={this.state.roomTitleColor}
+                    setRoomTitleColor={this.setRoomTitleColor}
+                    mediaPath={this.state.mediaPath}
+                    setMediaPath={this.setMediaPath}
+                  />
                 </div>
-                <Button
-                  icon="setting"
-                  onClick={() => {
-                    this.setSettingsModalOpen(true);
-                  }}
-                />
-                <SettingsModal
-                  modalOpen={this.state.settingsModalOpen}
-                  setModalOpen={this.setSettingsModalOpen}
-                  roomLock={this.state.roomLock}
-                  setRoomLock={this.setRoomLock}
-                  socket={this.socket}
-                  roomId={this.state.roomId}
-                  isChatDisabled={this.state.isChatDisabled}
-                  setIsChatDisabled={this.setIsChatDisabled}
-                  owner={this.state.owner}
-                  setOwner={this.setOwner}
-                  vanity={this.state.vanity}
-                  setVanity={this.setVanity}
-                  inviteLink={this.state.inviteLink}
-                  password={this.state.password}
-                  setPassword={this.setPassword}
-                  clearChat={this.clearChat}
-                  roomTitle={this.state.roomTitle}
-                  setRoomTitle={this.setRoomTitle}
-                  roomDescription={this.state.roomDescription}
-                  setRoomDescription={this.setRoomDescription}
-                  roomTitleColor={this.state.roomTitleColor}
-                  setRoomTitleColor={this.setRoomTitleColor}
-                  mediaPath={this.state.mediaPath}
-                  setMediaPath={this.setMediaPath}
-                />
-              </div>
-              <div
-                style={{
-                  position: 'relative',
-                  visibility: this.state.showChatColumn ? undefined : 'hidden',
-                }}
-              >
-                <Menu
-                  inverted
-                  widths={1}
+              )}
+              {false && (
+                <div
                   style={{
-                    marginTop: '4px',
-                    marginBottom: '4px',
-                    height: '40px',
+                    position: 'relative',
+                    visibility: this.state.showChatColumn
+                      ? undefined
+                      : 'hidden',
                   }}
                 >
-                  {/* <Menu.Item
+                  <Menu
+                    inverted
+                    widths={1}
+                    style={{
+                      marginTop: '4px',
+                      marginBottom: '4px',
+                      height: '40px',
+                    }}
+                  >
+                    {/* <Menu.Item
               name="chat"
               active={this.state.currentTab === 'chat'}
               onClick={() => {
@@ -2646,33 +2694,33 @@ export default class App extends React.Component<AppProps, AppState> {
                 </Label>
               )}
             </Menu.Item> */}
-                  <Menu.Item
-                    name="people"
-                    active={false}
-                    onClick={() => {
-                      const newVal = !this.state.showPeopleColumn;
-                      this.setState({ showPeopleColumn: newVal });
-                      window.localStorage.setItem(
-                        'watchparty-showpeoplecolumn',
-                        Number(newVal).toString(),
-                      );
-                    }}
-                    as="a"
-                  >
-                    People
-                    {this.state.showPeopleColumn ? '▴' : '▾'}
-                    <Label
-                      circular
-                      color={
-                        getColorForString(
-                          this.state.participants.length.toString(),
-                        ) as SemanticCOLORS
-                      }
+                    <Menu.Item
+                      name="people"
+                      active={false}
+                      onClick={() => {
+                        const newVal = !this.state.showPeopleColumn;
+                        this.setState({ showPeopleColumn: newVal });
+                        window.localStorage.setItem(
+                          'watchparty-showpeoplecolumn',
+                          Number(newVal).toString(),
+                        );
+                      }}
+                      as="a"
                     >
-                      {this.state.participants.length}
-                    </Label>
-                  </Menu.Item>
-                  {/* <Menu.Item
+                      {false && 'People'}
+                      {this.state.showPeopleColumn ? '▴' : '▾'}
+                      <Label
+                        circular
+                        color={
+                          getColorForString(
+                            this.state.participants.length.toString(),
+                          ) as SemanticCOLORS
+                        }
+                      >
+                        {this.state.participants.length}
+                      </Label>
+                    </Menu.Item>
+                    {/* <Menu.Item
               name="settings"
               active={this.state.currentTab === 'settings'}
               onClick={() => this.setState({ currentTab: 'settings' })}
@@ -2680,34 +2728,35 @@ export default class App extends React.Component<AppProps, AppState> {
             >
               Settings
             </Menu.Item> */}
-                </Menu>
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '40px',
-                    width: '100%',
-                    zIndex: 2,
-                    background: 'rgba(11, 11, 11, 0.9)',
-                    height: this.state.showPeopleColumn ? '600px' : '0px',
-                    maxHeight: '60vh',
-                    overflowY: 'scroll',
-                    transition: 'height ease-out 0.5s',
-                  }}
-                >
-                  {this.state.state === 'connected' && (
-                    <VideoChat
-                      socket={this.socket}
-                      participants={this.state.participants}
-                      nameMap={this.state.nameMap}
-                      pictureMap={this.state.pictureMap}
-                      tsMap={this.state.tsMap}
-                      rosterUpdateTS={this.state.rosterUpdateTS}
-                      owner={this.state.owner}
-                      getLeaderTime={this.getLeaderTime}
-                    />
-                  )}
+                  </Menu>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: '40px',
+                      width: '100%',
+                      zIndex: 2,
+                      background: 'rgba(11, 11, 11, 0.9)',
+                      height: this.state.showPeopleColumn ? '600px' : '0px',
+                      maxHeight: '60vh',
+                      overflowY: 'scroll',
+                      transition: 'height ease-out 0.5s',
+                    }}
+                  >
+                    {this.state.state === 'connected' && (
+                      <VideoChat
+                        socket={this.socket}
+                        participants={this.state.participants}
+                        nameMap={this.state.nameMap}
+                        pictureMap={this.state.pictureMap}
+                        tsMap={this.state.tsMap}
+                        rosterUpdateTS={this.state.rosterUpdateTS}
+                        owner={this.state.owner}
+                        getLeaderTime={this.getLeaderTime}
+                      />
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
               <Chat
                 chat={this.state.chat}
                 nameMap={this.state.nameMap}

@@ -1,66 +1,667 @@
-.container {
+/* Modern Container - Professional Design */
+.loginContainer,
+.welcomeContainer {
+  min-height: 100vh;
+  background: #0f0f23;
+  position: relative;
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
-  color: white;
-  /* background-image: linear-gradient(to bottom, #222222, #008cdd); */
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
 }
 
+.loginContainer::before,
+.welcomeContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 20%, #6366f1 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #ec4899 0%, transparent 50%),
+    radial-gradient(circle at 40% 60%, #8b5cf6 0%, transparent 50%);
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.loginContainer::after,
+.welcomeContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(99, 102, 241, 0.1) 50%,
+    transparent 70%
+  );
+  animation: moveLight 8s linear infinite;
+  z-index: 2;
+}
+
+@keyframes moveLight {
+  0% {
+    transform: translateX(-100%) translateY(-100%);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%);
+  }
+}
+
+/* Subtle Animation Layer */
+.animationLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.floatingHeart,
+.floatingFlower {
+  position: absolute;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: rgba(255, 255, 255, 0.1);
+  animation: subtleFloat 12s ease-in-out infinite;
+  user-select: none;
+}
+
+.floatingHeart:nth-child(1) {
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+.floatingHeart:nth-child(2) {
+  top: 20%;
+  right: 15%;
+  animation-delay: -4s;
+}
+.floatingHeart:nth-child(3) {
+  bottom: 20%;
+  left: 20%;
+  animation-delay: -8s;
+}
+
+.floatingFlower:nth-child(4) {
+  top: 60%;
+  left: 5%;
+  animation-delay: -2s;
+}
+.floatingFlower:nth-child(5) {
+  top: 30%;
+  right: 10%;
+  animation-delay: -6s;
+}
+.floatingFlower:nth-child(6) {
+  bottom: 30%;
+  right: 25%;
+  animation-delay: -10s;
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.05;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 0.1;
+  }
+}
+
+/* Buton animasyonları */
+@keyframes buttonPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.4);
+  }
+  100% {
+    transform: scale(1.02);
+    box-shadow: 0 12px 40px rgba(255, 107, 157, 0.6);
+  }
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Modern Login Card */
+.loginCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  min-width: 320px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 10;
+  animation: cardAppear 0.8s ease-out;
+  overflow: visible;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Logo Section - Clean & Modern */
+.logoSection {
+  text-align: center;
+  margin-bottom: 2rem;
+  width: 100%;
+  overflow: visible;
+  min-width: 0;
+}
+
+.mainLogo {
+  display: block;
+  font-size: clamp(2.5rem, 9vw, 3.8rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  text-align: center;
+  width: auto;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: visible;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  line-height: 1.1;
+}
+
+.subtitle {
+  display: block;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.3px;
+}
+
+.description {
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Form Styles - Clean & Professional */
+.loginForm {
+  margin-bottom: 1.5rem;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+}
+
+.inputLabel {
+  display: block;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.customInput {
+  width: 100% !important;
+}
+
+.customInput input {
+  background: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 1rem 1rem 1rem 2.5rem !important;
+  font-size: 1rem !important;
+  color: #1e293b !important;
+  transition: all 0.2s ease !important;
+  font-weight: 500 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.customInput input::placeholder {
+  color: #94a3b8 !important;
+  font-weight: 400 !important;
+}
+
+.customInput input:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+  background: #ffffff !important;
+  outline: none !important;
+}
+
+.customInput i.icon {
+  color: #6366f1 !important;
+  left: 0.8rem !important;
+  opacity: 0.7 !important;
+}
+
+/* Modern Login Button */
+.loginButton {
+  background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 1rem 2rem !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: white !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3) !important;
+  margin-top: 0.5rem !important;
+  letter-spacing: 0.3px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.loginButton:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4) !important;
+}
+
+/* Error Message - Clean Design */
+.errorMessage {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: white !important;
+  padding: 0.875rem 1rem !important;
+  border-radius: 12px !important;
+  margin: 1rem 0 !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  text-align: center !important;
+  border-left: 4px solid #b91c1c !important;
+}
+
+/* Login Tip - Subtle Design */
+.loginTip {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+  padding: 1rem;
+  background: rgba(248, 250, 252, 0.8);
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  font-weight: 500;
+}
+
+.tipIcon {
+  margin-right: 0.5rem;
+  font-size: 1rem;
+  color: #6366f1;
+}
+
+/* Modern Welcome Card */
+.welcomeCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 800px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 10;
+  animation: cardAppear 0.8s ease-out;
+}
+
+/* Welcome Header - Clean */
+.welcomeHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.userWelcome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.userAvatar {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.welcomeText h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: #1e293b;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+}
+
+.welcomeText p {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Action Section - Modern Layout */
+.actionSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.primaryAction {
+  width: 100%;
+  max-width: 300px;
+}
+
+.secondaryActions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.logoutButton {
+  background: rgba(248, 250, 252, 0.9) !important;
+  color: #64748b !important;
+  border: 2px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.logoutButton:hover {
+  background: rgba(226, 232, 240, 0.9) !important;
+  color: #475569 !important;
+  border-color: #cbd5e1 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Features Grid - Modern Cards */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.featureCard {
+  background: rgba(248, 250, 252, 0.9);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.featureCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.featureIcon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #6366f1;
+  opacity: 0.8;
+}
+
+.featureCard h4 {
+  color: #1e293b;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.featureCard p {
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Responsive Design - Clean & Modern */
+@media (max-width: 768px) {
+  .loginContainer,
+  .welcomeContainer {
+    padding: 1rem;
+  }
+
+  .loginCard,
+  .welcomeCard {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    max-width: none;
+    min-width: 280px;
+  }
+
+  .userWelcome {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .userAvatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.3rem;
+  }
+
+  .actionSection {
+    gap: 0.75rem;
+  }
+
+  .secondaryActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .logoutButton {
+    flex: 1;
+  }
+
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .featureCard {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .loginContainer,
+  .welcomeContainer {
+    padding: 0.75rem;
+  }
+
+  .loginCard,
+  .welcomeCard {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+    min-width: 280px;
+    max-width: 95vw;
+  }
+
+  .logoSection {
+    margin-bottom: 1.5rem;
+  }
+
+  .mainLogo {
+    font-size: clamp(2.2rem, 12vw, 3rem);
+    padding: 0 0.5rem;
+  }
+
+  .inputGroup {
+    margin-bottom: 1rem;
+  }
+
+  .customInput input {
+    padding: 0.875rem 0.875rem 0.875rem 2rem !important;
+    font-size: 0.95rem !important;
+  }
+
+  .loginButton {
+    padding: 0.875rem 1.5rem !important;
+    font-size: 0.95rem !important;
+  }
+
+  .welcomeHeader {
+    margin-bottom: 1.5rem;
+  }
+
+  .actionSection {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Legacy Styles - Simplified & Clean */
 .hero {
   color: white;
   width: 100%;
-  background-image: linear-gradient(to bottom, #222222, #006199);
-  border-bottom-left-radius: 0%;
-  border-bottom-right-radius: 50%;
+  background: linear-gradient(to bottom, #6366f1, #ec4899);
+  border-radius: 0 0 24px 24px;
   display: flex;
   justify-content: center;
 }
 
 .hero.green {
-  background-image: linear-gradient(to bottom, #222222, rgb(21, 114, 43));
-  border-bottom-left-radius: 50%;
-  border-bottom-right-radius: 0%;
+  background: linear-gradient(to bottom, #10b981, #6366f1);
 }
 
 .heroInner {
-  padding: 30px;
+  padding: clamp(1rem, 4vw, 2rem);
   max-width: 1200px;
   display: flex;
   align-items: center;
-}
-
-@media only screen and (max-width: 600px) {
-  .heroInner {
-    flex-direction: column;
-  }
+  flex-direction: column;
+  text-align: center;
 }
 
 .heroText {
-  font-size: 32px;
-  line-height: 1.2em;
-  font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-family: 'Inter', sans-serif;
 }
 
 .subText {
-  color: lightgray;
-  font-size: 20px;
-  line-height: 1.5em;
-  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 .featureSection {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
   max-width: 1200px;
-  justify-content: center;
-  margin: 0 auto;
-  flex-wrap: wrap;
+  margin: 2rem auto;
+  padding: 2rem;
 }
 
 .featureTitle {
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
 }
 
 .featureText {
-  color: lightgray;
-  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.featureCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .heroInner {
+    padding: 1.5rem;
+  }
+
+  .featureSection {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .featureCard {
+    padding: 1rem;
+  }
 }
