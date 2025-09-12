@@ -270,7 +270,6 @@ console.log('[DEBUG] NODE_ENV:', config.NODE_ENV);
 
 export async function getMediaPathResults(
   mediaPath: string,
-  query: string,
 ): Promise<SearchResult[]> {
   let results: SearchResult[] = [];
   if (mediaPath.includes('s3.')) {
