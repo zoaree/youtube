@@ -257,10 +257,10 @@ export const iceServers = () => [
 export const serverPath =
   config.VITE_SERVER_HOST ||
   `${window.location.protocol}//${
-    config.NODE_ENV === 'development'
-      ? `${window.location.hostname}:4421`
-      : window.location.hostname === 'morukatu.abdulkadirunsal.com.tr'
-        ? 'back.abdulkadirunsal.com.tr'
+    window.location.hostname === 'morukatu.abdulkadirunsal.com.tr'
+      ? 'back.abdulkadirunsal.com.tr'
+      : config.NODE_ENV === 'development'
+        ? `${window.location.hostname}:4421`
         : window.location.host
   }`;
 
